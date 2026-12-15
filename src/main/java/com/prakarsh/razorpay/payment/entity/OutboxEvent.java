@@ -1,5 +1,6 @@
 package com.prakarsh.razorpay.payment.entity;
 
+import com.prakarsh.razorpay.common.entity.BaseEntity;
 import com.prakarsh.razorpay.common.enums.EventAggregateType;
 import com.prakarsh.razorpay.common.enums.OutboxStatus;
 import jakarta.persistence.*;
@@ -17,7 +18,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class OutboxEvent {
+public class OutboxEvent extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

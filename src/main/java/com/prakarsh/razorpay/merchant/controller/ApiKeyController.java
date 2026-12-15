@@ -2,6 +2,8 @@ package com.prakarsh.razorpay.merchant.controller;
 
 import com.prakarsh.razorpay.merchant.dto.request.CreateApiKeyRequest;
 import com.prakarsh.razorpay.merchant.dto.response.ApiKeyCreateResponse;
+import com.prakarsh.razorpay.merchant.dto.response.ApiKeyResponse;
+import com.prakarsh.razorpay.merchant.security.MerchantContext;
 import com.prakarsh.razorpay.merchant.service.ApiKeyService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -25,5 +27,22 @@ public class ApiKeyController {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(apiKeyService.create(merchantContext.getMerchantId(), request));
     }
+
+    @GetMapping
+    public ResponseEntity<List<ApiKeyResponse>> listByMerchant() {
+        return ResponseEntity.ok(apiKeyService.listByMerchant(merchantContext.getMerchantId()));
+    }
+
+    @DeleteMapping("/keyId")
+    public ResponseEntity<Void> revoke(@PathVariable UUID keyId) {
+        apiKeyService.revoke(merchantContext.getMerchantId(), keyId);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/{keyId}/rotate")
+    public ResponseEntity<ApiKeyCreateResponse> rotateKey( @PathVariable UUID keyId) {
+        return ResponseEntity.ok(apiKeyService.rotate(merchantContext.getMerchantId(), keyId));
+    }
+
 
 }

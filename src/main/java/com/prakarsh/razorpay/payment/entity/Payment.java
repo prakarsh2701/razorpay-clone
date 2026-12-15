@@ -1,5 +1,6 @@
 package com.prakarsh.razorpay.payment.entity;
 
+import com.prakarsh.razorpay.common.entity.BaseEntity;
 import com.prakarsh.razorpay.common.entity.Money;
 import com.prakarsh.razorpay.common.enums.PaymentMethod;
 import com.prakarsh.razorpay.common.enums.PaymentStatus;
@@ -11,8 +12,11 @@ import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.UUID;
 @Entity
-@Table(name = "payment")
-public class Payment {
+@Table(name = "payment", indexes = {
+        @Index(name = "idx_payment_order_id", columnList = "order_id"),
+        @Index(name = "idx_payment_merchant_id", columnList = "merchant_id")
+})
+public class Payment extends BaseEntity {
     @Id
     @GeneratedValue(strategy=jakarta.persistence.GenerationType.UUID)
     private UUID id;

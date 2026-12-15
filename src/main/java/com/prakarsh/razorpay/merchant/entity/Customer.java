@@ -1,5 +1,6 @@
 package com.prakarsh.razorpay.merchant.entity;
 
+import com.prakarsh.razorpay.common.entity.BaseEntity;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -9,11 +10,15 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
-@Table(name = "customer")
+@Table(name = "customer", indexes = {
+        @Index(name = "idx_customer_merchant_id", columnList = "merchant_id"),
+        @Index(name = "idx_customer_email", columnList = "email")
+})
+
 @Getter
 @AllArgsConstructor
 @Builder
-public class Customer {
+public class Customer extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -29,7 +34,7 @@ public class Customer {
 
 
     @Column(length = 20)
-    private String contactNumber;
+    private String phone;
 
     private LocalDateTime deletedAt;
 }

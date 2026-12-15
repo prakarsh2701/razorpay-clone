@@ -1,5 +1,6 @@
 package com.prakarsh.razorpay.merchant.entity;
 
+import com.prakarsh.razorpay.common.entity.BaseEntity;
 import com.prakarsh.razorpay.common.enums.BusinessType;
 import com.prakarsh.razorpay.common.enums.MerchantStatus;
 import jakarta.persistence.*;
@@ -10,13 +11,17 @@ import lombok.Setter;
 
 import java.util.UUID;
 
+
 @Entity
-@Table
+@Table(name = "merchant", indexes = {
+        @Index(name = "idx_merchant_status", columnList = "status")
+})
+
 @Getter
 @Setter
 @AllArgsConstructor
 @Builder
-public class Merchant {
+public class Merchant extends BaseEntity {
     @Id
     @GeneratedValue(strategy = jakarta.persistence.GenerationType.UUID)
     private UUID id;

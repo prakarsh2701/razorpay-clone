@@ -1,5 +1,6 @@
 package com.prakarsh.razorpay.payment.entity;
 
+import com.prakarsh.razorpay.common.entity.BaseEntity;
 import com.prakarsh.razorpay.common.enums.PaymentActor;
 import com.prakarsh.razorpay.common.enums.PaymentEvent;
 import com.prakarsh.razorpay.common.enums.PaymentStatus;
@@ -12,10 +13,13 @@ import java.util.UUID;
 
 @Getter
 @Setter
+@Table(name = "payment_transition_log", indexes = {
+        @Index(name = "idx_payment_transition_log_payment_id", columnList = "payment_id")
+})
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class PaymentTransitionLog {
+public class PaymentTransitionLog extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
